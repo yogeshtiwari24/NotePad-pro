@@ -1,0 +1,335 @@
+{
+    "name": "notepad-mode-pro",
+    "displayName": "Notepad Mode Pro",
+    "description": "Turns VS Code into a distraction-free Notepad: instant notes, first-line filenames, a flat notes sidebar, autosave, and a Focus Mode UI layer.",
+    "version": "0.1.38",
+    "publisher": "yogesh",
+    "icon": "media/notepad.svg",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "notepad.newNote",
+                "title": "New Note",
+                "category": "Notepad",
+                "icon": "$(new-file)"
+            },
+            {
+                "command": "notepad.focusMode.toggle",
+                "title": "Toggle Focus Mode",
+                "category": "Notepad",
+                "icon": "$(screen-full)"
+            },
+            {
+                "command": "notepad.refreshList",
+                "title": "Refresh Notes List",
+                "category": "Notepad",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "notepad.searchEverywhere",
+                "title": "Search Everywhere (titles + contents)",
+                "category": "Notepad",
+                "icon": "$(search)"
+            },
+            {
+                "command": "notepad.pinNote",
+                "title": "Pin Note",
+                "category": "Notepad",
+                "icon": "$(pin)"
+            },
+            {
+                "command": "notepad.unpinNote",
+                "title": "Unpin Note",
+                "category": "Notepad",
+                "icon": "$(pinned)"
+            },
+            {
+                "command": "notepad.openNotesFolder",
+                "title": "Reveal Notes Folder",
+                "category": "Notepad",
+                "icon": "$(folder-opened)"
+            },
+            {
+                "command": "notepad.applyLook",
+                "title": "Apply Notepad Look",
+                "category": "Notepad",
+                "icon": "$(paintcan)"
+            },
+            {
+                "command": "notepad.renameNote",
+                "title": "Rename Note",
+                "category": "Notepad",
+                "icon": "$(edit)"
+            },
+            {
+                "command": "notepad.deleteNote",
+                "title": "Delete Note",
+                "category": "Notepad",
+                "icon": "$(trash)"
+            },
+            {
+                "command": "notepad.insertDivider",
+                "title": "Insert Section Divider",
+                "category": "Notepad",
+                "icon": "$(remove)"
+            },
+            {
+                "command": "notepad.pasteClean",
+                "title": "Paste Clean (strip Markdown, align tables)",
+                "category": "Notepad",
+                "icon": "$(clippy)"
+            },
+            {
+                "command": "notepad.toggleTask",
+                "title": "Toggle Task / Checkbox",
+                "category": "Notepad",
+                "icon": "$(check)"
+            },
+            {
+                "command": "notepad.goToSection",
+                "title": "Go to Section",
+                "category": "Notepad",
+                "icon": "$(list-tree)"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "notepadMode",
+                    "title": "Notepad",
+                    "icon": "media/notepad.svg"
+                }
+            ]
+        },
+        "views": {
+            "notepadMode": [
+                {
+                    "id": "notepadNotesView",
+                    "name": "Notes",
+                    "contextualTitle": "Notepad Notes"
+                }
+            ]
+        },
+        "viewsWelcome": [
+            {
+                "view": "notepadNotesView",
+                "contents": "No notes yet.\n[New Note](command:notepad.newNote)\nJust start typing — the first line names the file, and it saves itself."
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "notepad.newNote",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "notepad.focusMode.toggle",
+                    "group": "navigation@2"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "notepad.newNote",
+                    "when": "view == notepadNotesView",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "notepad.searchEverywhere",
+                    "when": "view == notepadNotesView",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "notepad.refreshList",
+                    "when": "view == notepadNotesView",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "notepad.openNotesFolder",
+                    "when": "view == notepadNotesView",
+                    "group": "navigation@4"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "notepad.pinNote",
+                    "when": "view == notepadNotesView && viewItem == note",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "notepad.unpinNote",
+                    "when": "view == notepadNotesView && viewItem == notePinned",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "notepad.renameNote",
+                    "when": "view == notepadNotesView && (viewItem == note || viewItem == notePinned)",
+                    "group": "inline@2"
+                },
+                {
+                    "command": "notepad.deleteNote",
+                    "when": "view == notepadNotesView && (viewItem == note || viewItem == notePinned)",
+                    "group": "inline@3"
+                },
+                {
+                    "command": "notepad.pinNote",
+                    "when": "view == notepadNotesView && viewItem == note",
+                    "group": "1_modification@1"
+                },
+                {
+                    "command": "notepad.unpinNote",
+                    "when": "view == notepadNotesView && viewItem == notePinned",
+                    "group": "1_modification@1"
+                },
+                {
+                    "command": "notepad.renameNote",
+                    "when": "view == notepadNotesView && (viewItem == note || viewItem == notePinned)",
+                    "group": "1_modification@2"
+                },
+                {
+                    "command": "notepad.deleteNote",
+                    "when": "view == notepadNotesView && (viewItem == note || viewItem == notePinned)",
+                    "group": "1_modification@3"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "notepad.newNote",
+                "key": "ctrl+n",
+                "mac": "cmd+n"
+            },
+            {
+                "command": "notepad.focusMode.toggle",
+                "key": "ctrl+alt+f",
+                "mac": "cmd+alt+f"
+            },
+            {
+                "command": "notepad.searchEverywhere",
+                "key": "ctrl+p",
+                "mac": "cmd+p"
+            },
+            {
+                "command": "notepad.insertDivider",
+                "key": "alt+=",
+                "when": "editorTextFocus && !editorReadonly",
+                "args": "="
+            },
+            {
+                "command": "notepad.insertDivider",
+                "key": "alt+-",
+                "when": "editorTextFocus && !editorReadonly",
+                "args": "-"
+            },
+            {
+                "command": "notepad.insertDivider",
+                "key": "alt+shift+-",
+                "when": "editorTextFocus && !editorReadonly",
+                "args": "_"
+            },
+            {
+                "command": "notepad.pasteClean",
+                "key": "ctrl+shift+v",
+                "mac": "cmd+shift+v",
+                "when": "editorTextFocus && !editorReadonly"
+            },
+            {
+                "command": "notepad.toggleTask",
+                "key": "alt+x",
+                "when": "editorTextFocus && !editorReadonly"
+            },
+            {
+                "command": "notepad.goToSection",
+                "key": "alt+o",
+                "when": "editorTextFocus"
+            }
+        ],
+        "configuration": {
+            "title": "Notepad Mode Pro",
+            "properties": {
+                "notepad.saveFolder": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Absolute path to a fixed notes folder. Leave empty (recommended) so notes are saved directly into whatever folder you open — that folder is your notebook. When no folder is open, notes go to a 'Notes' folder in your home directory."
+                },
+                "notepad.autosaveDelay": {
+                    "type": "number",
+                    "default": 500,
+                    "description": "Debounce delay (ms) before a note's content is written to disk."
+                },
+                "notepad.renameDelay": {
+                    "type": "number",
+                    "default": 5000,
+                    "description": "How long to wait (ms) after you stop typing before the first line is used as the filename. The timer resets on every keystroke, so a note is only named once you pause — it is never renamed mid-sentence. Increase this (e.g. 60000 for a full minute) to wait longer."
+                },
+                "notepad.noteIcon": {
+                    "type": "string",
+                    "enum": ["none", "dot", "pencil", "file"],
+                    "default": "file",
+                    "enumDescriptions": [
+                        "No icon — clean, text-only rows.",
+                        "A small filled dot marker.",
+                        "A pencil glyph.",
+                        "The file-type icon from your icon theme (Material)."
+                    ],
+                    "description": "Icon shown next to each note in the sidebar."
+                },
+                "notepad.openNotesOnStartup": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Focus the Notepad Notes sidebar when a window opens, instead of the file Explorer."
+                },
+                "notepad.fileExtension": {
+                    "type": "string",
+                    "enum": ["txt", "md"],
+                    "default": "txt",
+                    "enumDescriptions": [
+                        "Plain text — pure Notepad. Simple and universal.",
+                        "Markdown — real headings (# Title), checkboxes, and live preview (Ctrl+K V)."
+                    ],
+                    "description": "Extension used for new notes. Existing .txt and .md notes are always listed and editable regardless of this setting."
+                },
+                "notepad.focus.fontFamily": {
+                    "type": "string",
+                    "default": "JetBrains Mono, Aptos, Consolas, monospace",
+                    "description": "Editor font family applied while Focus Mode is on."
+                },
+                "notepad.focus.fontSize": {
+                    "type": "number",
+                    "default": 20,
+                    "description": "Editor font size applied while Focus Mode is on."
+                },
+                "notepad.focus.lineHeight": {
+                    "type": "number",
+                    "default": 36,
+                    "description": "Editor line height applied while Focus Mode is on."
+                },
+                "notepad.divider.width": {
+                    "type": "number",
+                    "default": 10,
+                    "description": "Number of characters written for a plain divider (Alt+= / Alt+- / Alt+Shift+-), e.g. 10 → '=========='. Titled dividers always use a short fixed run on each side ('===== Title ====='). The file stores plain characters either way."
+                },
+                "notepad.divider.decorate": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Render dividers on screen: a plain divider becomes a clean thin full-width line, and a titled divider ('===== Title =====') becomes a bold, tinted heading with an underline rule so section titles catch the eye while scrolling. Turn off to see the raw characters."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "node build/build.js",
+        "compile": "node build/build.js",
+        "watch": "node build/build.js --watch"
+    },
+    "devDependencies": {}
+}

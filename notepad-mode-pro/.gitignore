@@ -1,0 +1,5 @@
+node_modules/
+out/
+
+# Build output is ignored, but the packaged .vsix is kept so anyone cloning this
+# repo can install without building. Old versions are pruned by build/install.ps1.
